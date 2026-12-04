@@ -2,7 +2,7 @@
 
 ## 2026-11-24 执行版本 · 员工维护
 
-当前需求采用一个可搜索的员工列表和一个供新建、编辑共用的独立表单。下文 2026-09-13 规格保留为历史记录。当前实现以本节和仓库 README 为准。
+当前需求采用一个可搜索的员工列表和一个供新建、编辑共用的独立表单。应用源码、运行与数据库操作集中在 `reference-app/`，入口见[参考应用 README](../README.md)。下文 2026-09-13 规格保留为历史记录。
 
 - 列表 `/employees` 支持姓名、工号、部门等已有筛选。`/` 进入列表。新建入口 `/employees/new` 和行级编辑入口 `/employees/{employeeId}/edit` 支持直接访问和刷新。
 - 创建使用 `POST /employees`，输入 `name`、`hireDate`、`departmentId`、`positionId`、`officeId`、`employmentType` 和按需填写的 `contractEndDate`。服务端分配唯一 `employeeId`、`employeeNo`，设为 `ACTIVE`、版本 1，返回 HTTP 201 和完整的 `data` 记录。
@@ -17,7 +17,7 @@
 
 浏览器用例见 [新建、按工号查找和转岗](../e2e/tests/p8-create-edit-lifecycle.spec.ts)。为验证技能能从源码提取业务规则，生成时仅提供应用源码，验收者保留这些用例和预期结果。
 
-实际分发给测试人员时，按[通用 Agent 员工维护测试用例](agent-scenario-test-cases.md)选场景。每次只把当轮用户话术发给 Agent，预期答复和业务核对项由测试人员保留。
+实际分发给测试人员时，按[通用 Agent 员工维护测试用例](../../agent-validation/cases/employee-maintenance.md)选场景。每次只把当轮用户话术发给 Agent，预期答复和业务核对项由测试人员保留。
 
 ## 2026-09-13 历史交接稿
 

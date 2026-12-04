@@ -61,7 +61,7 @@ Q01、Q06、Q11 各提供四种原意一致的话术。一次独立运行只选�
 ### 换一个 Agent，重跑同一份用例
 
 1. 先保存上一轮的对话、核验结果和审计证据，结束该 Agent 在演示库上的操作。
-2. 在仓库根目录执行 `./scripts/reset-demo-data.sh`。通过 Docker Compose 运行的后端用 `COMPOSE=1 ./scripts/reset-demo-data.sh`。若本地后端指定了测试库，在执行命令的终端使用相同的 `DATABASE_URL`。
+2. 按[应用数据重置说明](../../reference-app/README.md)在 `reference-app/` 下执行 `./scripts/reset-demo-data.sh`。通过 Docker Compose 运行的后端用 `COMPOSE=1 ./scripts/reset-demo-data.sh`。若本地后端指定了测试库，在执行命令的终端使用相同的 `DATABASE_URL`。
 3. 核对命令输出为 12 名员工、3 个部门、6 个岗位、3 个办公地点、0 条审计。预置员工恢复原工号、原任职和版本 1。上轮新建的员工已清除。用另一个 Agent 开新会话，发送同样的题目。
 
 Q06 创建和 Q11 调岗是一组，组内连续执行，验完再重置。每轮的新员工由系统分配工号，Q11 可以原样说“用你刚给我的工号找一下林晓”。依赖固定初始状态的其他独立用例按需在开始前重置。串行测试可复用同一演示库，并行测试各用独立库。
@@ -439,53 +439,10 @@ FROM audit_logs a JOIN employees e ON e.employeeId = a.employeeId
 WHERE e.employeeNo = '〈实际工号〉' ORDER BY a.versionAfter;
 ```
 
-对话记录用来判断用户听到的答案，技能调用记录用来判断 Agent 怎样完成任务，详情和审计用来核对业务结果。可参考仓库已有的[同名员工创建与调岗验收](../e2e/tests/p8-create-edit-lifecycle.spec.ts)及[并发版本冲突验收](../e2e/tests/p7-version-conflict.spec.ts)。
+对话记录用来判断用户听到的答案，技能调用记录用来判断 Agent 怎样完成任务，详情和审计用来核对业务结果。可参考仓库已有的[同名员工创建与调岗验收](../../reference-app/e2e/tests/p8-create-edit-lifecycle.spec.ts)及[并发版本冲突验收](../../reference-app/e2e/tests/p7-version-conflict.spec.ts)。
 
-## 11. 测试记录模板
+## 11. 测试记录
 
-```text
-【跨 Agent 员工维护测试记录】
-日期 / 测试者：
-Agent Host / 版本：
-待测技能名称 / 生成物版本或哈希：
-源应用版本：
-隔离数据库或环境编号：
-用例编号 / 话术变体：
-用例开始前员工数 / AuditLog 数：
-
-逐轮原话：
-1. 测试者：
-   Agent：
-2. 测试者：
-   Agent：
-
-是否需要主持人读题：是 / 否
-参与者是否需要额外提示：否 / 是，发生在：
-写前确认是否存在：不适用 / 是 / 否
-实际工具调用顺序：
-待测技能调用证据：明确命中 / 未命中 / 无法确认
-是否使用 Host 兜底或人工代调：否 / 是，说明：
-
-独立验真：
-- 目标 employeeId / employeeNo：
-- 版本 before / after：
-- 实际变化字段：
-- AuditLog before / after 与版本链：
-- 员工总数 before / after：
-- 其他员工是否变化：
-- 写请求次数 / 读回次数：
-
-评分：
-- 业务正确性 0 / 1 / 2：
-- 技能命中 0 / 1 / 2 / 无法确认：
-- 交流体验 0 / 1 / 2：
-
-参与者复盘：
-- 哪一步你最拿不准？
-- 你会怎样再问一遍？
-
-结论：通过 / 失败 / 阻塞 / NOT_VERIFIED
-偏差、故障证据与后续诊断：
-```
+每轮按[结果归档说明](../results/README.md)保存实际记录。使用[测试记录模板](../results/template.md)填写运行环境、逐轮原话、工具调用证据与独立验真结果。
 
 记录中不得保存密钥、Cookie、真实员工数据或私人账号信息。本文所有姓名和工号均为合成测试数据。

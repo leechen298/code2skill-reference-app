@@ -1,3 +1,5 @@
+name: code2skill-reference-app
+
 services:
   backend:
     build:
