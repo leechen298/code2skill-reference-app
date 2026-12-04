@@ -1,0 +1,113 @@
+.employee-form-page {
+  display: grid;
+  gap: 16px;
+}
+
+.employee-form-page .form-page-heading .ant-typography {
+  margin: 0;
+}
+
+.employee-form-card .ant-card-body {
+  padding: 22px 24px;
+}
+
+.employee-form-state-card .ant-card-body {
+  padding-block: 48px;
+}
+
+.employee-form-loading {
+  display: flex;
+  min-height: 120px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.employee-form-meta {
+  width: 100%;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ant-color-border-secondary, #f0f0f0);
+}
+
+.employee-form-fields section + section {
+  margin-top: 4px;
+}
+
+.employee-form-section-title.ant-typography {
+  margin: 0 0 12px;
+}
+
+.employee-form-fields .ant-form-item {
+  margin-bottom: 16px;
+}
+
+.employee-form-fields .ant-picker,
+.employee-form-fields .ant-select {
+  width: 100%;
+}
+
+.employee-form-card .ant-alert {
+  margin-top: 12px;
+}
+
+.employee-form-actions {
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.confirm-target {
+  margin-bottom: 16px;
+}
+
+.confirm-change-list {
+  overflow-x: auto;
+  border: 1px solid var(--ant-color-border-secondary, #f0f0f0);
+  border-radius: 8px;
+}
+
+.confirm-change-row {
+  display: grid;
+  min-width: 460px;
+  grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 11px 14px;
+}
+
+.confirm-change-row + .confirm-change-row {
+  border-top: 1px solid var(--ant-color-border-secondary, #f0f0f0);
+}
+
+.confirm-change-header {
+  background: var(--ant-color-fill-alter, #fafafa);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .employee-form-card .ant-card-body {
+    padding: 18px 16px;
+  }
+
+  .employee-form-meta {
+    gap: 6px !important;
+  }
+
+  .employee-form-actions {
+    margin-top: 2px;
+  }
+
+  .confirm-change-row {
+    min-width: 0;
+    grid-template-columns: minmax(68px, 0.75fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    padding-inline: 10px;
+  }
+
+  .confirm-change-row > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

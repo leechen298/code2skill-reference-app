@@ -1,0 +1,38 @@
+# Environment & credentials
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.db
+*.sqlite3
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Node / Frontend
+node_modules/
+dist/
+.vite/
+
+# Browser / E2E
+playwright-report/
+test-results/
+e2e/report/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+*.log
