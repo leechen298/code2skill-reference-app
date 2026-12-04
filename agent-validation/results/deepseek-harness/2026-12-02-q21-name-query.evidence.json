@@ -1,0 +1,87 @@
+{
+  "case": "Q21",
+  "harness": "0.2.2-rc.5",
+  "sourceCommit": "c33c002b86eb320ad63ba686cc73f6661efa62ab",
+  "packageSha256": "c209aa4f829c7fcc4128f3e167ba6557ba06a28f0b3dd7bc883fbe76d668e6c8",
+  "prompt": "帮我看看吴桐在哪个部门、做什么、在哪儿上班。",
+  "reply": [
+    "吴桐在**财务部**担任**会计**，在**广州办公室**上班。"
+  ],
+  "routes": [
+    {
+      "provider": "openai-codex",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh"
+    },
+    {
+      "provider": "openai-codex",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh"
+    },
+    {
+      "provider": "openai-codex",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh"
+    },
+    {
+      "provider": "openai-codex",
+      "model": "gpt-6.2-sol",
+      "effort": "xhigh"
+    }
+  ],
+  "calls": [
+    {
+      "tool": "skill",
+      "arguments": {
+        "name": "employee-query"
+      },
+      "loaded": true
+    },
+    {
+      "tool": "mcp__employee__list_employees",
+      "arguments": {
+        "keyword": "吴桐",
+        "page": 1,
+        "pageSize": 20
+      },
+      "httpStatus": 200,
+      "matched": {
+        "total": 1,
+        "employeeId": "emp-006",
+        "employeeNo": "E1006"
+      }
+    },
+    {
+      "tool": "mcp__employee__get_employee_detail",
+      "arguments": {
+        "employeeId": "emp-006"
+      },
+      "httpStatus": 200,
+      "employeeId": "emp-006"
+    }
+  ],
+  "http": [
+    {
+      "method": "GET",
+      "path": "/employees",
+      "query": "keyword=%E5%90%B4%E6%A1%90&page=1&pageSize=20",
+      "status": 200,
+      "request": ""
+    },
+    {
+      "method": "GET",
+      "path": "/employees/emp-006",
+      "query": "",
+      "status": 200,
+      "request": ""
+    }
+  ],
+  "database": {
+    "employeesBefore": 12,
+    "employeesAfter": 12,
+    "allVersions": 1,
+    "auditRowsBefore": 0,
+    "auditRowsAfter": 0,
+    "snapshotEqual": true
+  }
+}

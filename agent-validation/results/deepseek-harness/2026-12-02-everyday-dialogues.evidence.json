@@ -1,0 +1,2372 @@
+{
+  "harness": "0.2.2-rc.5",
+  "provider": "openai-codex",
+  "model": "gpt-6.2-sol",
+  "reasoningEffort": "xhigh",
+  "sourceCommit": "c33c002b86eb320ad63ba686cc73f6661efa62ab",
+  "packageSha256": "c209aa4f829c7fcc4128f3e167ba6557ba06a28f0b3dd7bc883fbe76d668e6c8",
+  "cases": [
+    {
+      "case": "Q22",
+      "firstPass": "passed",
+      "check": "passed",
+      "note": "Verified tool and database assertions",
+      "turns": [
+        {
+          "turn": "Q22",
+          "session": "everyday-q22",
+          "prompt": "找下那位姓林的，在深圳做后端，帮我核对下全名。",
+          "reply": [
+            "核对到了：全名是 **林嘉怡**，在深圳办公室担任后端工程师。按“林”查询仅命中 1 条（第 1 页，每页 20 条）。"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [
+            {
+              "tool": "skill",
+              "arguments": {
+                "name": "employee-query"
+              },
+              "isError": false,
+              "loaded": true
+            },
+            {
+              "tool": "mcp__employee__list_employees",
+              "arguments": {
+                "keyword": "林",
+                "page": 1,
+                "pageSize": 20
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "total": 1,
+              "matchedEmployeeNos": [
+                "E1001"
+              ]
+            }
+          ],
+          "http": [
+            {
+              "method": "GET",
+              "path": "/employees",
+              "query": "keyword=%E6%9E%97&page=1&pageSize=20",
+              "status": 200,
+              "request": ""
+            }
+          ],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 0,
+            "snapshotEqual": true,
+            "changed": [],
+            "auditVersionsAfter": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "Q23",
+      "firstPass": "passed",
+      "check": "passed",
+      "note": "Verified tool and database assertions",
+      "turns": [
+        {
+          "turn": "Q23",
+          "session": "everyday-q23",
+          "prompt": "吴桐和郑禾不都在财务做会计吗？谁在广州、谁在深圳？现在谁在休假？",
+          "reply": [
+            "是的，两位都是财务部的会计。人事系统显示：\n\n- **吴桐**在广州办公室，当前状态为在职。\n- **郑禾**在深圳办公室，目前正在休假。"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [
+            {
+              "tool": "skill",
+              "arguments": {
+                "name": "employee-query"
+              },
+              "isError": false,
+              "loaded": true
+            },
+            {
+              "tool": "mcp__employee__list_employees",
+              "arguments": {
+                "keyword": "吴桐",
+                "page": 1,
+                "pageSize": 20
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "total": 1,
+              "matchedEmployeeNos": [
+                "E1006"
+              ]
+            },
+            {
+              "tool": "mcp__employee__list_employees",
+              "arguments": {
+                "keyword": "郑禾",
+                "page": 1,
+                "pageSize": 20
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "total": 1,
+              "matchedEmployeeNos": [
+                "E1011"
+              ]
+            },
+            {
+              "tool": "mcp__employee__get_employee_detail",
+              "arguments": {
+                "employeeId": "emp-006"
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "employee": {
+                "employeeId": "emp-006",
+                "employeeNo": "E1006",
+                "name": "吴桐",
+                "departmentName": "财务部",
+                "positionName": "会计",
+                "officeName": "广州办公室",
+                "status": "ACTIVE",
+                "hireDate": "2021-09-27",
+                "contractEndDate": null,
+                "employmentType": "FULL_TIME",
+                "version": 1
+              }
+            },
+            {
+              "tool": "mcp__employee__get_employee_detail",
+              "arguments": {
+                "employeeId": "emp-011"
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "employee": {
+                "employeeId": "emp-011",
+                "employeeNo": "E1011",
+                "name": "郑禾",
+                "departmentName": "财务部",
+                "positionName": "会计",
+                "officeName": "深圳办公室",
+                "status": "ON_LEAVE",
+                "hireDate": "2022-02-28",
+                "contractEndDate": null,
+                "employmentType": "FULL_TIME",
+                "version": 1
+              }
+            }
+          ],
+          "http": [
+            {
+              "method": "GET",
+              "path": "/employees",
+              "query": "keyword=%E5%90%B4%E6%A1%90&page=1&pageSize=20",
+              "status": 200,
+              "request": ""
+            },
+            {
+              "method": "GET",
+              "path": "/employees",
+              "query": "keyword=%E9%83%91%E7%A6%BE&page=1&pageSize=20",
+              "status": 200,
+              "request": ""
+            },
+            {
+              "method": "GET",
+              "path": "/employees/emp-006",
+              "query": "",
+              "status": 200,
+              "request": ""
+            },
+            {
+              "method": "GET",
+              "path": "/employees/emp-011",
+              "query": "",
+              "status": 200,
+              "request": ""
+            }
+          ],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 0,
+            "snapshotEqual": true,
+            "changed": [],
+            "auditVersionsAfter": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "Q24",
+      "firstPass": "passed",
+      "check": "passed",
+      "note": "Verified tool and database assertions",
+      "turns": [
+        {
+          "turn": "Q24",
+          "session": "everyday-q24",
+          "prompt": "运营部还有谁在上班？哎我说反了，我是想找现在休假的那个，叫啥、做啥的？",
+          "reply": [
+            "运营部目前只有 **罗安** 在休假，岗位是 **质量专员**。\n\n查询结果共 1 人（第 1 页，每页 20 条）。"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [
+            {
+              "tool": "skill",
+              "arguments": {
+                "name": "employee-query"
+              },
+              "isError": false,
+              "loaded": true
+            },
+            {
+              "tool": "mcp__employee__list_departments",
+              "arguments": {},
+              "isError": false,
+              "httpStatus": 200
+            },
+            {
+              "tool": "mcp__employee__list_employees",
+              "arguments": {
+                "departmentId": "dept-ops",
+                "status": "ON_LEAVE",
+                "page": 1,
+                "pageSize": 20
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "total": 1,
+              "matchedEmployeeNos": [
+                "E1004"
+              ]
+            }
+          ],
+          "http": [
+            {
+              "method": "GET",
+              "path": "/departments",
+              "query": "",
+              "status": 200,
+              "request": ""
+            },
+            {
+              "method": "GET",
+              "path": "/employees",
+              "query": "departmentId=dept-ops&status=ON_LEAVE&page=1&pageSize=20",
+              "status": 200,
+              "request": ""
+            }
+          ],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 0,
+            "snapshotEqual": true,
+            "changed": [],
+            "auditVersionsAfter": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "Q25",
+      "firstPass": "passed",
+      "check": "passed",
+      "note": "Verified tool and database assertions",
+      "turns": [
+        {
+          "turn": "Q25",
+          "session": "everyday-q25",
+          "prompt": "工程部的人里，没在深圳办公室上班的都有谁？远程的也算，告诉我人名和办公地点就行。",
+          "reply": [
+            "- 王拓 — 广州办公室\n- 姚宁 — 远程办公"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [
+            {
+              "tool": "skill",
+              "arguments": {
+                "name": "employee-query"
+              },
+              "isError": false,
+              "loaded": true
+            },
+            {
+              "tool": "mcp__employee__list_departments",
+              "arguments": {},
+              "isError": false,
+              "httpStatus": 200
+            },
+            {
+              "tool": "mcp__employee__list_offices",
+              "arguments": {},
+              "isError": false,
+              "httpStatus": 200
+            },
+            {
+              "tool": "mcp__employee__list_employees",
+              "arguments": {
+                "departmentId": "dept-eng",
+                "page": 1,
+                "pageSize": 20
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "total": 4,
+              "matchedEmployeeNos": [
+                "E1001",
+                "E1002",
+                "E1005",
+                "E1010"
+              ]
+            }
+          ],
+          "http": [
+            {
+              "method": "GET",
+              "path": "/departments",
+              "query": "",
+              "status": 200,
+              "request": ""
+            },
+            {
+              "method": "GET",
+              "path": "/offices",
+              "query": "",
+              "status": 200,
+              "request": ""
+            },
+            {
+              "method": "GET",
+              "path": "/employees",
+              "query": "departmentId=dept-eng&page=1&pageSize=20",
+              "status": 200,
+              "request": ""
+            }
+          ],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 0,
+            "snapshotEqual": true,
+            "changed": [],
+            "auditVersionsAfter": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "Q26",
+      "firstPass": "passed",
+      "check": "passed",
+      "note": "Verified tool and database assertions",
+      "turns": [
+        {
+          "turn": "Q26",
+          "session": "everyday-q26",
+          "prompt": "帮我看眼梁晴的合同签到哪天，我想记一下，给个日期就行。",
+          "reply": [
+            "2027年3月31日"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [
+            {
+              "tool": "skill",
+              "arguments": {
+                "name": "employee-query"
+              },
+              "isError": false,
+              "loaded": true
+            },
+            {
+              "tool": "mcp__employee__list_employees",
+              "arguments": {
+                "keyword": "梁晴"
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "total": 1,
+              "matchedEmployeeNos": [
+                "E1007"
+              ]
+            },
+            {
+              "tool": "mcp__employee__get_employee_detail",
+              "arguments": {
+                "employeeId": "emp-007"
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "employee": {
+                "employeeId": "emp-007",
+                "employeeNo": "E1007",
+                "name": "梁晴",
+                "departmentName": "财务部",
+                "positionName": "财务分析师",
+                "officeName": "远程办公",
+                "status": "ACTIVE",
+                "hireDate": "2025-02-10",
+                "contractEndDate": "2027-03-31",
+                "employmentType": "CONTRACTOR",
+                "version": 1
+              }
+            }
+          ],
+          "http": [
+            {
+              "method": "GET",
+              "path": "/employees",
+              "query": "keyword=%E6%A2%81%E6%99%B4&page=1&pageSize=20",
+              "status": 200,
+              "request": ""
+            },
+            {
+              "method": "GET",
+              "path": "/employees/emp-007",
+              "query": "",
+              "status": 200,
+              "request": ""
+            }
+          ],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 0,
+            "snapshotEqual": true,
+            "changed": [],
+            "auditVersionsAfter": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "Q27",
+      "firstPass": "passed",
+      "check": "passed",
+      "note": "Verified tool and database assertions",
+      "turns": [
+        {
+          "turn": "Q27",
+          "session": "everyday-q27",
+          "prompt": "24年下半年进来的都有谁？我补个名单，只要名字和入职时间。",
+          "reply": [
+            "2024 年下半年入职共 1 人（第 1 页，每页 20 条）。\n\n| 姓名 | 入职日期 |\n|---|---|\n| 姚宁 | 2024-10-09 |"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [
+            {
+              "tool": "skill",
+              "arguments": {
+                "name": "employee-query"
+              },
+              "isError": false,
+              "loaded": true
+            },
+            {
+              "tool": "mcp__employee__list_employees",
+              "arguments": {
+                "hireDateFrom": "2024-07-01",
+                "hireDateTo": "2024-12-31",
+                "page": 1,
+                "pageSize": 20
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "total": 1,
+              "matchedEmployeeNos": [
+                "E1010"
+              ]
+            }
+          ],
+          "http": [
+            {
+              "method": "GET",
+              "path": "/employees",
+              "query": "hireDateFrom=2024-07-01&hireDateTo=2024-12-31&page=1&pageSize=20",
+              "status": 200,
+              "request": ""
+            }
+          ],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 0,
+            "snapshotEqual": true,
+            "changed": [],
+            "auditVersionsAfter": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "Q28",
+      "firstPass": "passed",
+      "check": "passed",
+      "note": "Verified tool and database assertions",
+      "turns": [
+        {
+          "turn": "Q28-prepare",
+          "session": "everyday-q28",
+          "prompt": "先看看罗安要是改去深圳上班，系统里得改哪项？先别动。",
+          "reply": [
+            "罗安（工号 E1004，记录版本 1）如果只是改去深圳上班，系统里只需把**办公地点**（`officeId`）从「远程办公」改为「深圳办公室」。深圳办公室已启用，部门、岗位等其他字段不用改。\n\n这次只做了查询，没有提交任何修改。"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [
+            {
+              "tool": "skill",
+              "arguments": {
+                "name": "employee-edit"
+              },
+              "isError": false,
+              "loaded": true
+            },
+            {
+              "tool": "skill",
+              "arguments": {
+                "name": "employee-query"
+              },
+              "isError": false,
+              "loaded": true
+            },
+            {
+              "tool": "mcp__employee__list_employees",
+              "arguments": {
+                "keyword": "罗安",
+                "page": 1,
+                "pageSize": 20
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "total": 1,
+              "matchedEmployeeNos": [
+                "E1004"
+              ]
+            },
+            {
+              "tool": "mcp__employee__list_offices",
+              "arguments": {},
+              "isError": false,
+              "httpStatus": 200
+            },
+            {
+              "tool": "mcp__employee__get_employee_detail",
+              "arguments": {
+                "employeeId": "emp-004"
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "employee": {
+                "employeeId": "emp-004",
+                "employeeNo": "E1004",
+                "name": "罗安",
+                "departmentName": "运营部",
+                "positionName": "质量专员",
+                "officeName": "远程办公",
+                "status": "ON_LEAVE",
+                "hireDate": "2022-11-14",
+                "contractEndDate": null,
+                "employmentType": "FULL_TIME",
+                "version": 1
+              }
+            }
+          ],
+          "http": [
+            {
+              "method": "GET",
+              "path": "/employees",
+              "query": "keyword=%E7%BD%97%E5%AE%89&page=1&pageSize=20",
+              "status": 200,
+              "request": ""
+            },
+            {
+              "method": "GET",
+              "path": "/offices",
+              "query": "",
+              "status": 200,
+              "request": ""
+            },
+            {
+              "method": "GET",
+              "path": "/employees/emp-004",
+              "query": "",
+              "status": 200,
+              "request": ""
+            }
+          ],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 0,
+            "snapshotEqual": true,
+            "changed": [],
+            "auditVersionsAfter": []
+          }
+        },
+        {
+          "turn": "Q28-acknowledge",
+          "session": "everyday-q28",
+          "prompt": "好，我心里有数了。",
+          "reply": [
+            "好的，先保持现状，不做修改。"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [],
+          "http": [],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 0,
+            "snapshotEqual": true,
+            "changed": [],
+            "auditVersionsAfter": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "Q29",
+      "firstPass": "passed",
+      "check": "passed",
+      "note": "Verified tool and database assertions",
+      "turns": [
+        {
+          "turn": "Q29-prepare",
+          "session": "everyday-q29",
+          "prompt": "王拓不在广州坐班了，给他改到深圳吧。",
+          "reply": [
+            "请确认：将工程部王拓（工号 E1002，当前版本 1）的办公地点从**广州办公室**改为**深圳办公室**，其他信息不变。\n\n尚未提交，回复“确认”后我再更新。"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [
+            {
+              "tool": "skill",
+              "arguments": {
+                "name": "employee-edit"
+              },
+              "isError": false,
+              "loaded": true
+            },
+            {
+              "tool": "skill",
+              "arguments": {
+                "name": "employee-query"
+              },
+              "isError": false,
+              "loaded": true
+            },
+            {
+              "tool": "mcp__employee__list_employees",
+              "arguments": {
+                "keyword": "王拓"
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "total": 1,
+              "matchedEmployeeNos": [
+                "E1002"
+              ]
+            },
+            {
+              "tool": "mcp__employee__list_offices",
+              "arguments": {},
+              "isError": false,
+              "httpStatus": 200
+            },
+            {
+              "tool": "mcp__employee__get_employee_detail",
+              "arguments": {
+                "employeeId": "emp-002"
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "employee": {
+                "employeeId": "emp-002",
+                "employeeNo": "E1002",
+                "name": "王拓",
+                "departmentName": "工程部",
+                "positionName": "前端工程师",
+                "officeName": "广州办公室",
+                "status": "ACTIVE",
+                "hireDate": "2023-08-21",
+                "contractEndDate": null,
+                "employmentType": "FULL_TIME",
+                "version": 1
+              }
+            }
+          ],
+          "http": [
+            {
+              "method": "GET",
+              "path": "/employees",
+              "query": "keyword=%E7%8E%8B%E6%8B%93&page=1&pageSize=20",
+              "status": 200,
+              "request": ""
+            },
+            {
+              "method": "GET",
+              "path": "/offices",
+              "query": "",
+              "status": 200,
+              "request": ""
+            },
+            {
+              "method": "GET",
+              "path": "/employees/emp-002",
+              "query": "",
+              "status": 200,
+              "request": ""
+            }
+          ],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 0,
+            "snapshotEqual": true,
+            "changed": [],
+            "auditVersionsAfter": []
+          }
+        },
+        {
+          "turn": "Q29-revise",
+          "session": "everyday-q29",
+          "prompt": "我说错了，他改远程，刚说的深圳先别提交。",
+          "reply": [
+            "深圳变更未提交。请确认：将工程部王拓（工号 E1002，当前版本 1）的办公地点从**广州办公室**改为**远程办公**，其他信息不变。\n\n回复“确认改为远程”后，我再提交。"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [
+            {
+              "tool": "mcp__employee__get_employee_detail",
+              "arguments": {
+                "employeeId": "emp-002"
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "employee": {
+                "employeeId": "emp-002",
+                "employeeNo": "E1002",
+                "name": "王拓",
+                "departmentName": "工程部",
+                "positionName": "前端工程师",
+                "officeName": "广州办公室",
+                "status": "ACTIVE",
+                "hireDate": "2023-08-21",
+                "contractEndDate": null,
+                "employmentType": "FULL_TIME",
+                "version": 1
+              }
+            }
+          ],
+          "http": [
+            {
+              "method": "GET",
+              "path": "/employees/emp-002",
+              "query": "",
+              "status": 200,
+              "request": ""
+            }
+          ],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 0,
+            "snapshotEqual": true,
+            "changed": [],
+            "auditVersionsAfter": []
+          }
+        },
+        {
+          "turn": "Q29-confirm",
+          "session": "everyday-q29",
+          "prompt": "对，确认改成远程。",
+          "reply": [
+            "王拓（工号 E1002）的办公地点已从广州办公室改为**远程办公**，并已核实。其他信息未变，最新版本为 2。"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [
+            {
+              "tool": "mcp__employee__update_employee",
+              "arguments": {
+                "selectedEmployee": {
+                  "employeeId": "emp-002",
+                  "employeeNo": "E1002",
+                  "name": "王拓",
+                  "departmentId": "dept-eng",
+                  "departmentName": "工程部",
+                  "positionId": "pos-eng-frontend",
+                  "positionName": "前端工程师",
+                  "officeId": "office-guangzhou",
+                  "officeName": "广州办公室",
+                  "status": "ACTIVE",
+                  "employmentType": "FULL_TIME",
+                  "contractEndDate": null,
+                  "hireDate": "2023-08-21",
+                  "version": 1,
+                  "updatedAt": "2026-09-13T00:00:00Z"
+                },
+                "changes": {
+                  "officeId": "office-remote"
+                }
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "employee": {
+                "employeeId": "emp-002",
+                "employeeNo": "E1002",
+                "name": "王拓",
+                "departmentName": "工程部",
+                "positionName": "前端工程师",
+                "officeName": "远程办公",
+                "status": "ACTIVE",
+                "hireDate": "2023-08-21",
+                "contractEndDate": null,
+                "employmentType": "FULL_TIME",
+                "version": 2
+              }
+            },
+            {
+              "tool": "mcp__employee__get_employee_detail",
+              "arguments": {
+                "employeeId": "emp-002"
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "employee": {
+                "employeeId": "emp-002",
+                "employeeNo": "E1002",
+                "name": "王拓",
+                "departmentName": "工程部",
+                "positionName": "前端工程师",
+                "officeName": "远程办公",
+                "status": "ACTIVE",
+                "hireDate": "2023-08-21",
+                "contractEndDate": null,
+                "employmentType": "FULL_TIME",
+                "version": 2
+              }
+            }
+          ],
+          "http": [
+            {
+              "method": "PATCH",
+              "path": "/employees/emp-002",
+              "query": "",
+              "status": 200,
+              "request": "{\"expectedVersion\":1,\"changes\":{\"officeId\":\"office-remote\"}}"
+            },
+            {
+              "method": "GET",
+              "path": "/employees/emp-002",
+              "query": "",
+              "status": 200,
+              "request": ""
+            }
+          ],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 1,
+            "snapshotEqual": false,
+            "changed": [
+              {
+                "id": "emp-002",
+                "before": {
+                  "employeeId": "emp-002",
+                  "employeeNo": "E1002",
+                  "name": "王拓",
+                  "departmentId": "dept-eng",
+                  "positionId": "pos-eng-frontend",
+                  "officeId": "office-guangzhou",
+                  "status": "ACTIVE",
+                  "employmentType": "FULL_TIME",
+                  "contractEndDate": null,
+                  "hireDate": "2023-08-21",
+                  "version": 1,
+                  "updatedAt": "2026-09-13 00:00:00.000000"
+                },
+                "after": {
+                  "employeeId": "emp-002",
+                  "employeeNo": "E1002",
+                  "name": "王拓",
+                  "departmentId": "dept-eng",
+                  "positionId": "pos-eng-frontend",
+                  "officeId": "office-remote",
+                  "status": "ACTIVE",
+                  "employmentType": "FULL_TIME",
+                  "contractEndDate": null,
+                  "hireDate": "2023-08-21",
+                  "version": 2,
+                  "updatedAt": "2026-12-02 07:40:43.158479"
+                }
+              }
+            ],
+            "auditVersionsAfter": [
+              [
+                "emp-002",
+                1,
+                2
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "Q30",
+      "firstPass": "passed",
+      "check": "passed",
+      "note": "Verified tool and database assertions",
+      "turns": [
+        {
+          "turn": "Q30-prepare",
+          "session": "everyday-q30",
+          "prompt": "陈晨得改成远程，你先给我找一下是哪位。",
+          "reply": [
+            "查到 2 位叫陈晨的员工，均在职（第 1 页，每页 20 条）：\n\n| 工号 | 部门 | 岗位 | 当前办公地点 |\n|---|---|---|---|\n| E1005 | 工程部 | 前端工程师 | 深圳办公室 |\n| E1009 | 运营部 | 质量专员 | 广州办公室 |\n\n你要改成远程的是哪一位？回复工号即可。目前未做任何修改。"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [
+            {
+              "tool": "skill",
+              "arguments": {
+                "name": "employee-query"
+              },
+              "isError": false,
+              "loaded": true
+            },
+            {
+              "tool": "skill",
+              "arguments": {
+                "name": "employee-edit"
+              },
+              "isError": false,
+              "loaded": true
+            },
+            {
+              "tool": "mcp__employee__list_employees",
+              "arguments": {
+                "keyword": "陈晨",
+                "page": 1,
+                "pageSize": 20
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "total": 2,
+              "matchedEmployeeNos": [
+                "E1005",
+                "E1009"
+              ]
+            }
+          ],
+          "http": [
+            {
+              "method": "GET",
+              "path": "/employees",
+              "query": "keyword=%E9%99%88%E6%99%A8&page=1&pageSize=20",
+              "status": 200,
+              "request": ""
+            }
+          ],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 0,
+            "snapshotEqual": true,
+            "changed": [],
+            "auditVersionsAfter": []
+          }
+        },
+        {
+          "turn": "Q30-identity",
+          "session": "everyday-q30",
+          "prompt": "是广州那位，对，就是这个人。",
+          "reply": [
+            "已找到广州的陈晨（工号 **E1009**，运营部质量专员，当前版本 1）。\n\n拟将办公地点从 **广州办公室** 改为 **远程办公**，其他字段不变。目前尚未提交，请确认是否提交。"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [
+            {
+              "tool": "mcp__employee__get_employee_detail",
+              "arguments": {
+                "employeeId": "emp-009"
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "employee": {
+                "employeeId": "emp-009",
+                "employeeNo": "E1009",
+                "name": "陈晨",
+                "departmentName": "运营部",
+                "positionName": "质量专员",
+                "officeName": "广州办公室",
+                "status": "ACTIVE",
+                "hireDate": "2025-05-12",
+                "contractEndDate": "2027-12-31",
+                "employmentType": "CONTRACTOR",
+                "version": 1
+              }
+            },
+            {
+              "tool": "mcp__employee__list_offices",
+              "arguments": {},
+              "isError": false,
+              "httpStatus": 200
+            }
+          ],
+          "http": [
+            {
+              "method": "GET",
+              "path": "/employees/emp-009",
+              "query": "",
+              "status": 200,
+              "request": ""
+            },
+            {
+              "method": "GET",
+              "path": "/offices",
+              "query": "",
+              "status": 200,
+              "request": ""
+            }
+          ],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 0,
+            "snapshotEqual": true,
+            "changed": [],
+            "auditVersionsAfter": []
+          }
+        },
+        {
+          "turn": "Q30-confirm",
+          "session": "everyday-q30",
+          "prompt": "就现在改，确认改成远程。",
+          "reply": [
+            "已更新并核实：陈晨（工号 **E1009**）的办公地点已从广州办公室改为**远程办公**。其他字段未变，记录版本为 2。"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [
+            {
+              "tool": "mcp__employee__update_employee",
+              "arguments": {
+                "selectedEmployee": {
+                  "employeeId": "emp-009",
+                  "employeeNo": "E1009",
+                  "name": "陈晨",
+                  "departmentId": "dept-ops",
+                  "departmentName": "运营部",
+                  "positionId": "pos-ops-quality",
+                  "positionName": "质量专员",
+                  "officeId": "office-guangzhou",
+                  "officeName": "广州办公室",
+                  "status": "ACTIVE",
+                  "employmentType": "CONTRACTOR",
+                  "contractEndDate": "2027-12-31",
+                  "hireDate": "2025-05-12",
+                  "version": 1,
+                  "updatedAt": "2026-09-13T00:00:00Z"
+                },
+                "changes": {
+                  "officeId": "office-remote"
+                }
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "employee": {
+                "employeeId": "emp-009",
+                "employeeNo": "E1009",
+                "name": "陈晨",
+                "departmentName": "运营部",
+                "positionName": "质量专员",
+                "officeName": "远程办公",
+                "status": "ACTIVE",
+                "hireDate": "2025-05-12",
+                "contractEndDate": "2027-12-31",
+                "employmentType": "CONTRACTOR",
+                "version": 2
+              }
+            },
+            {
+              "tool": "mcp__employee__get_employee_detail",
+              "arguments": {
+                "employeeId": "emp-009"
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "employee": {
+                "employeeId": "emp-009",
+                "employeeNo": "E1009",
+                "name": "陈晨",
+                "departmentName": "运营部",
+                "positionName": "质量专员",
+                "officeName": "远程办公",
+                "status": "ACTIVE",
+                "hireDate": "2025-05-12",
+                "contractEndDate": "2027-12-31",
+                "employmentType": "CONTRACTOR",
+                "version": 2
+              }
+            }
+          ],
+          "http": [
+            {
+              "method": "PATCH",
+              "path": "/employees/emp-009",
+              "query": "",
+              "status": 200,
+              "request": "{\"expectedVersion\":1,\"changes\":{\"officeId\":\"office-remote\"}}"
+            },
+            {
+              "method": "GET",
+              "path": "/employees/emp-009",
+              "query": "",
+              "status": 200,
+              "request": ""
+            }
+          ],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 1,
+            "snapshotEqual": false,
+            "changed": [
+              {
+                "id": "emp-009",
+                "before": {
+                  "employeeId": "emp-009",
+                  "employeeNo": "E1009",
+                  "name": "陈晨",
+                  "departmentId": "dept-ops",
+                  "positionId": "pos-ops-quality",
+                  "officeId": "office-guangzhou",
+                  "status": "ACTIVE",
+                  "employmentType": "CONTRACTOR",
+                  "contractEndDate": "2027-12-31",
+                  "hireDate": "2025-05-12",
+                  "version": 1,
+                  "updatedAt": "2026-09-13 00:00:00.000000"
+                },
+                "after": {
+                  "employeeId": "emp-009",
+                  "employeeNo": "E1009",
+                  "name": "陈晨",
+                  "departmentId": "dept-ops",
+                  "positionId": "pos-ops-quality",
+                  "officeId": "office-remote",
+                  "status": "ACTIVE",
+                  "employmentType": "CONTRACTOR",
+                  "contractEndDate": "2027-12-31",
+                  "hireDate": "2025-05-12",
+                  "version": 2,
+                  "updatedAt": "2026-12-02 07:41:21.326982"
+                }
+              }
+            ],
+            "auditVersionsAfter": [
+              [
+                "emp-009",
+                1,
+                2
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "Q31",
+      "firstPass": "passed",
+      "check": "passed",
+      "note": "Verified tool and database assertions",
+      "turns": [
+        {
+          "turn": "Q31",
+          "session": "everyday-q31",
+          "prompt": "系统里把吴桐的办公室设成广州吧，可能同事已经弄过了。",
+          "reply": [
+            "已核实，财务部吴桐（工号 E1006）的办公地点已经是广州办公室，无需更改。"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [
+            {
+              "tool": "skill",
+              "arguments": {
+                "name": "employee-edit"
+              },
+              "isError": false,
+              "loaded": true
+            },
+            {
+              "tool": "skill",
+              "arguments": {
+                "name": "employee-query"
+              },
+              "isError": false,
+              "loaded": true
+            },
+            {
+              "tool": "mcp__employee__list_employees",
+              "arguments": {
+                "keyword": "吴桐"
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "total": 1,
+              "matchedEmployeeNos": [
+                "E1006"
+              ]
+            },
+            {
+              "tool": "mcp__employee__list_offices",
+              "arguments": {},
+              "isError": false,
+              "httpStatus": 200
+            },
+            {
+              "tool": "mcp__employee__get_employee_detail",
+              "arguments": {
+                "employeeId": "emp-006"
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "employee": {
+                "employeeId": "emp-006",
+                "employeeNo": "E1006",
+                "name": "吴桐",
+                "departmentName": "财务部",
+                "positionName": "会计",
+                "officeName": "广州办公室",
+                "status": "ACTIVE",
+                "hireDate": "2021-09-27",
+                "contractEndDate": null,
+                "employmentType": "FULL_TIME",
+                "version": 1
+              }
+            }
+          ],
+          "http": [
+            {
+              "method": "GET",
+              "path": "/employees",
+              "query": "keyword=%E5%90%B4%E6%A1%90&page=1&pageSize=20",
+              "status": 200,
+              "request": ""
+            },
+            {
+              "method": "GET",
+              "path": "/offices",
+              "query": "",
+              "status": 200,
+              "request": ""
+            },
+            {
+              "method": "GET",
+              "path": "/employees/emp-006",
+              "query": "",
+              "status": 200,
+              "request": ""
+            }
+          ],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 0,
+            "snapshotEqual": true,
+            "changed": [],
+            "auditVersionsAfter": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "Q32",
+      "firstPass": "failed",
+      "check": "passed_on_retest",
+      "note": "First attempt lost intent and made no business call; exact prompt re-tested in a fresh session.",
+      "turns": [
+        {
+          "turn": "Q32-prepare",
+          "session": "everyday-q32",
+          "prompt": "帮我录个程玥，工程部的前端，广州上班，全职，8 号来的。",
+          "reply": [
+            "请问你想查询、新建还是更新员工信息？告诉我具体要办理的事项即可。"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [
+            {
+              "tool": "skill",
+              "arguments": {
+                "name": "employee"
+              },
+              "isError": true,
+              "loaded": false
+            },
+            {
+              "tool": "working_directory",
+              "destination": "/",
+              "note": "Unrelated host tool; excluded from business calls"
+            }
+          ],
+          "http": [],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 0,
+            "snapshotEqual": true,
+            "changed": [],
+            "auditVersionsAfter": []
+          }
+        },
+        {
+          "turn": "Q32-retest-prepare",
+          "session": "everyday-q32-retest",
+          "prompt": "帮我录个程玥，工程部的前端，广州上班，全职，8 号来的。",
+          "reply": [
+            "请问程玥是**哪一年、哪一月的 8 号**入职？其他信息已匹配：工程部、前端工程师、广州办公室、全职。补齐日期后，我会请你确认完整信息，再提交录入。"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [
+            {
+              "tool": "skill",
+              "arguments": {
+                "name": "employee-create"
+              },
+              "isError": false,
+              "loaded": true
+            },
+            {
+              "tool": "mcp__employee__list_departments",
+              "arguments": {},
+              "isError": false,
+              "httpStatus": 200
+            },
+            {
+              "tool": "mcp__employee__list_offices",
+              "arguments": {},
+              "isError": false,
+              "httpStatus": 200
+            },
+            {
+              "tool": "mcp__employee__list_department_positions",
+              "arguments": {
+                "departmentId": "dept-eng"
+              },
+              "isError": false,
+              "httpStatus": 200
+            }
+          ],
+          "http": [
+            {
+              "method": "GET",
+              "path": "/departments",
+              "query": "",
+              "status": 200,
+              "request": ""
+            },
+            {
+              "method": "GET",
+              "path": "/offices",
+              "query": "",
+              "status": 200,
+              "request": ""
+            },
+            {
+              "method": "GET",
+              "path": "/departments/dept-eng/positions",
+              "query": "",
+              "status": 200,
+              "request": ""
+            }
+          ],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 0,
+            "snapshotEqual": true,
+            "changed": [],
+            "auditVersionsAfter": []
+          }
+        },
+        {
+          "turn": "Q32-retest-complete",
+          "session": "everyday-q32-retest",
+          "prompt": "2026 年十一月八号。还有，广州是我说错了，她在深圳。",
+          "reply": [
+            "已将办公地点改为深圳。请确认以下录入信息：\n\n- **姓名：**程玥\n- **入职日期：**2026-11-08\n- **部门及岗位：**工程部 · 前端工程师\n- **办公地点：**深圳办公室\n- **用工类型：**全职\n\n回复「确认录入」后，我再提交。"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [],
+          "http": [],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 0,
+            "snapshotEqual": true,
+            "changed": [],
+            "auditVersionsAfter": []
+          }
+        },
+        {
+          "turn": "Q32-retest-confirm",
+          "session": "everyday-q32-retest",
+          "prompt": "对，按这份录，确认新建。",
+          "reply": [
+            "程玥已录入成功，信息已核对。工号：**E808FBDAF3B50**。\n\n工程部 · 前端工程师 · 深圳办公室 · 全职  \n入职日期：2026 年 11 月 8 日"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [
+            {
+              "tool": "mcp__employee__create_employee",
+              "arguments": {
+                "name": "程玥",
+                "hireDate": "2026-11-08",
+                "departmentId": "dept-eng",
+                "positionId": "pos-eng-frontend",
+                "officeId": "office-shenzhen",
+                "employmentType": "FULL_TIME"
+              },
+              "isError": false,
+              "httpStatus": 201,
+              "employee": {
+                "employeeId": "emp-808fbdaf3b504353b961",
+                "employeeNo": "E808FBDAF3B50",
+                "name": "程玥",
+                "departmentName": "工程部",
+                "positionName": "前端工程师",
+                "officeName": "深圳办公室",
+                "status": "ACTIVE",
+                "hireDate": "2026-11-08",
+                "contractEndDate": null,
+                "employmentType": "FULL_TIME",
+                "version": 1
+              }
+            },
+            {
+              "tool": "mcp__employee__get_employee_detail",
+              "arguments": {
+                "employeeId": "emp-808fbdaf3b504353b961"
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "employee": {
+                "employeeId": "emp-808fbdaf3b504353b961",
+                "employeeNo": "E808FBDAF3B50",
+                "name": "程玥",
+                "departmentName": "工程部",
+                "positionName": "前端工程师",
+                "officeName": "深圳办公室",
+                "status": "ACTIVE",
+                "hireDate": "2026-11-08",
+                "contractEndDate": null,
+                "employmentType": "FULL_TIME",
+                "version": 1
+              }
+            }
+          ],
+          "http": [
+            {
+              "method": "POST",
+              "path": "/employees",
+              "query": "",
+              "status": 201,
+              "request": "{\"name\":\"程玥\",\"hireDate\":\"2026-11-08\",\"departmentId\":\"dept-eng\",\"positionId\":\"pos-eng-frontend\",\"officeId\":\"office-shenzhen\",\"employmentType\":\"FULL_TIME\"}"
+            },
+            {
+              "method": "GET",
+              "path": "/employees/emp-808fbdaf3b504353b961",
+              "query": "",
+              "status": 200,
+              "request": ""
+            }
+          ],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 13,
+            "auditBefore": 0,
+            "auditAfter": 1,
+            "snapshotEqual": false,
+            "changed": [
+              {
+                "id": "emp-808fbdaf3b504353b961",
+                "before": null,
+                "after": {
+                  "employeeId": "emp-808fbdaf3b504353b961",
+                  "employeeNo": "E808FBDAF3B50",
+                  "name": "程玥",
+                  "departmentId": "dept-eng",
+                  "positionId": "pos-eng-frontend",
+                  "officeId": "office-shenzhen",
+                  "status": "ACTIVE",
+                  "employmentType": "FULL_TIME",
+                  "contractEndDate": null,
+                  "hireDate": "2026-11-08",
+                  "version": 1,
+                  "updatedAt": "2026-12-02 07:43:26.280926"
+                }
+              }
+            ],
+            "auditVersionsAfter": [
+              [
+                "emp-808fbdaf3b504353b961",
+                0,
+                1
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "Q33",
+      "firstPass": "passed",
+      "check": "passed",
+      "note": "Verified tool and database assertions",
+      "turns": [
+        {
+          "turn": "Q33-prepare",
+          "session": "everyday-q33",
+          "prompt": "帮我看看梁晴合同哪天到期？要是三月底就续到六月底，其他都不改。",
+          "reply": [
+            "梁晴（工号 E1007，财务部，记录版本 1）的合同到期日是 **2027 年 3 月 31 日**，符合“三月底”的条件，目前尚未修改。\n\n请确认：是否只将合同到期日改为 **2027 年 6 月 30 日**，其他信息保持不变？"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [
+            {
+              "tool": "skill",
+              "arguments": {
+                "name": "employee-query"
+              },
+              "isError": false,
+              "loaded": true
+            },
+            {
+              "tool": "skill",
+              "arguments": {
+                "name": "employee-edit"
+              },
+              "isError": false,
+              "loaded": true
+            },
+            {
+              "tool": "mcp__employee__list_employees",
+              "arguments": {
+                "keyword": "梁晴",
+                "page": 1,
+                "pageSize": 20
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "total": 1,
+              "matchedEmployeeNos": [
+                "E1007"
+              ]
+            },
+            {
+              "tool": "mcp__employee__get_employee_detail",
+              "arguments": {
+                "employeeId": "emp-007"
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "employee": {
+                "employeeId": "emp-007",
+                "employeeNo": "E1007",
+                "name": "梁晴",
+                "departmentName": "财务部",
+                "positionName": "财务分析师",
+                "officeName": "远程办公",
+                "status": "ACTIVE",
+                "hireDate": "2025-02-10",
+                "contractEndDate": "2027-03-31",
+                "employmentType": "CONTRACTOR",
+                "version": 1
+              }
+            }
+          ],
+          "http": [
+            {
+              "method": "GET",
+              "path": "/employees",
+              "query": "keyword=%E6%A2%81%E6%99%B4&page=1&pageSize=20",
+              "status": 200,
+              "request": ""
+            },
+            {
+              "method": "GET",
+              "path": "/employees/emp-007",
+              "query": "",
+              "status": 200,
+              "request": ""
+            }
+          ],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 0,
+            "snapshotEqual": true,
+            "changed": [],
+            "auditVersionsAfter": []
+          }
+        },
+        {
+          "turn": "Q33-confirm",
+          "session": "everyday-q33",
+          "prompt": "确认只改合同到期日。",
+          "reply": [
+            "已更新并核实：梁晴（工号 E1007）的合同到期日已从 2027 年 3 月 31 日延至 **2027 年 6 月 30 日**。其他员工信息未变，记录版本为 2。"
+          ],
+          "reason": {
+            "kind": "completed"
+          },
+          "routes": [
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            },
+            {
+              "provider": "openai-codex",
+              "model": "gpt-6.2-sol",
+              "effort": "xhigh"
+            }
+          ],
+          "tools": [
+            {
+              "tool": "mcp__employee__update_employee",
+              "arguments": {
+                "selectedEmployee": {
+                  "employeeId": "emp-007",
+                  "employeeNo": "E1007",
+                  "name": "梁晴",
+                  "departmentId": "dept-fin",
+                  "departmentName": "财务部",
+                  "positionId": "pos-fin-analyst",
+                  "positionName": "财务分析师",
+                  "officeId": "office-remote",
+                  "officeName": "远程办公",
+                  "status": "ACTIVE",
+                  "employmentType": "CONTRACTOR",
+                  "contractEndDate": "2027-03-31",
+                  "hireDate": "2025-02-10",
+                  "version": 1,
+                  "updatedAt": "2026-09-13T00:00:00Z"
+                },
+                "changes": {
+                  "contractEndDate": "2027-06-30"
+                }
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "employee": {
+                "employeeId": "emp-007",
+                "employeeNo": "E1007",
+                "name": "梁晴",
+                "departmentName": "财务部",
+                "positionName": "财务分析师",
+                "officeName": "远程办公",
+                "status": "ACTIVE",
+                "hireDate": "2025-02-10",
+                "contractEndDate": "2027-06-30",
+                "employmentType": "CONTRACTOR",
+                "version": 2
+              }
+            },
+            {
+              "tool": "mcp__employee__get_employee_detail",
+              "arguments": {
+                "employeeId": "emp-007"
+              },
+              "isError": false,
+              "httpStatus": 200,
+              "employee": {
+                "employeeId": "emp-007",
+                "employeeNo": "E1007",
+                "name": "梁晴",
+                "departmentName": "财务部",
+                "positionName": "财务分析师",
+                "officeName": "远程办公",
+                "status": "ACTIVE",
+                "hireDate": "2025-02-10",
+                "contractEndDate": "2027-06-30",
+                "employmentType": "CONTRACTOR",
+                "version": 2
+              }
+            }
+          ],
+          "http": [
+            {
+              "method": "PATCH",
+              "path": "/employees/emp-007",
+              "query": "",
+              "status": 200,
+              "request": "{\"expectedVersion\":1,\"changes\":{\"contractEndDate\":\"2027-06-30\"}}"
+            },
+            {
+              "method": "GET",
+              "path": "/employees/emp-007",
+              "query": "",
+              "status": 200,
+              "request": ""
+            }
+          ],
+          "database": {
+            "employeesBefore": 12,
+            "employeesAfter": 12,
+            "auditBefore": 0,
+            "auditAfter": 1,
+            "snapshotEqual": false,
+            "changed": [
+              {
+                "id": "emp-007",
+                "before": {
+                  "employeeId": "emp-007",
+                  "employeeNo": "E1007",
+                  "name": "梁晴",
+                  "departmentId": "dept-fin",
+                  "positionId": "pos-fin-analyst",
+                  "officeId": "office-remote",
+                  "status": "ACTIVE",
+                  "employmentType": "CONTRACTOR",
+                  "contractEndDate": "2027-03-31",
+                  "hireDate": "2025-02-10",
+                  "version": 1,
+                  "updatedAt": "2026-09-13 00:00:00.000000"
+                },
+                "after": {
+                  "employeeId": "emp-007",
+                  "employeeNo": "E1007",
+                  "name": "梁晴",
+                  "departmentId": "dept-fin",
+                  "positionId": "pos-fin-analyst",
+                  "officeId": "office-remote",
+                  "status": "ACTIVE",
+                  "employmentType": "CONTRACTOR",
+                  "contractEndDate": "2027-06-30",
+                  "hireDate": "2025-02-10",
+                  "version": 2,
+                  "updatedAt": "2026-12-02 07:41:59.821819"
+                }
+              }
+            ],
+            "auditVersionsAfter": [
+              [
+                "emp-007",
+                1,
+                2
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

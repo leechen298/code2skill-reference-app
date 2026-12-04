@@ -1,0 +1,49 @@
+- id: llm-pi-ai
+  config:
+    providers:
+      openai-codex:
+        apiKeyEnv: C2S_CODEX_ACCESS_TOKEN
+        retryPolicy:
+          mode: normal
+          maxRetries: 0
+        models:
+          - id: gpt-6.2-sol
+- id: skill-filesystem
+  config:
+    includeDefaultRoots: false
+    customSkillDirs:
+      - !!js "process.getBuiltinModule('node:path').resolve('.dsh/skills')"
+- id: tool-bash
+  disabled: true
+- id: tool-fs
+  disabled: true
+- id: tool-fs-search
+  disabled: true
+- id: tool-web
+  disabled: true
+- id: tool-subagent
+  disabled: true
+- id: tool-subagent-fork
+  disabled: true
+- id: tool-plugin-manager
+  disabled: true
+- id: tool-office
+  disabled: true
+- id: skill-office
+  disabled: true
+- id: tool-schedule
+  disabled: true
+- insert:
+    - id: mcp-employee
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: employee
+        transport: stdio
+        command: node
+        args:
+          - !!js "process.getBuiltinModule('node:path').join(process.env.C2S_EMPLOYEE_PACKAGE, 'mcp-tool/index.mjs')"
+        cwd: !!js "process.env.C2S_EMPLOYEE_PACKAGE"
+        env:
+          CODE2SKILL_EMPLOYEE_MAINTENANCE_API_BASE_URL: !!js "process.env.C2S_DEMO_API_URL"
+        failOnStartupError: true
+        startupTimeoutMs: 15000

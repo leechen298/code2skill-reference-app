@@ -1,0 +1,22 @@
+{
+  "name": "code2skill-employee-maintenance",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Employee lookup, creation, and assignment maintenance over MCP stdio",
+  "exports": "./function-core/index.mjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node mcp-tool/index.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.26.0",
+    "zod": "3.25.76"
+  },
+  "code2skill": {
+    "profile": "core-export-v1"
+  }
+}
